@@ -58,7 +58,7 @@ export async function updateMyProfile(userId, data) {
 
     if (!user) {
         throw new AppError(
-            "Account no longer Exists",
+            "Account no longer Exists Try Again",
             401,
             "ACCOUNT_NOT_FOUND"
         );
