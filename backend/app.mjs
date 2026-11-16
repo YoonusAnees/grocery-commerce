@@ -10,6 +10,7 @@ import inventoryRoutes from "./routes/routes.inventory.mjs";
 import cartRoutes from "./routes/route.cart.mjs";
 import checkoutRoutes from "./routes/routes.checkout.mjs";
 import orderRoutes from "./routes/route.order.mjs";
+import { handlePayHereNotification } from "./services/service.payment.mjs";
 
 const app = express();
 
@@ -36,6 +37,19 @@ app.use("/api/inventory", inventoryRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/checkout", checkoutRoutes);
 app.use("/api/orders", orderRoutes);
+app.post("api/payments/payhere/notify",
+    express.urlencoded({ extended: false, limit: "16kb" }),
+    async (req, res, next) => {
+        try {
+            await handlePayHereNotification(req.body);
+            return res.sendStatus(200);
+
+        } catch (error) {
+            return next(error);
+        }
+
+    }
+)
 
 app.use((req, res) => {
     res.status(404).json({
